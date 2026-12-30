@@ -346,6 +346,12 @@ BEGIN
     UNION ALL SELECT 1 FROM ai_knowledge_documents WHERE account_id = v_old_account_id
     UNION ALL SELECT 1 FROM ai_knowledge_chunks WHERE account_id = v_old_account_id
     UNION ALL SELECT 1 FROM ai_usage_log WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM lead_discovery_searches WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM lead_sources WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM consent_records WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM offers WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM outreach_campaigns WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM campaign_contacts WHERE account_id = v_old_account_id
     LIMIT 1
   ) INTO v_has_data;
 

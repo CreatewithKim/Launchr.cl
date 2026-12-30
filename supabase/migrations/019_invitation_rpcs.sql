@@ -203,6 +203,12 @@ BEGIN
     UNION ALL SELECT 1 FROM custom_fields WHERE account_id = v_old_account_id
     UNION ALL SELECT 1 FROM contact_notes WHERE account_id = v_old_account_id
     UNION ALL SELECT 1 FROM whatsapp_config WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM lead_discovery_searches WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM lead_sources WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM consent_records WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM offers WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM outreach_campaigns WHERE account_id = v_old_account_id
+    UNION ALL SELECT 1 FROM campaign_contacts WHERE account_id = v_old_account_id
     LIMIT 1
   ) INTO v_has_data;
 

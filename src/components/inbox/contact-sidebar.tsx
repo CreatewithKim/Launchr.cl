@@ -55,6 +55,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const [savingTags, setSavingTags] = useState(false);
   const [newNote, setNewNote] = useState("");
   const [addingNote, setAddingNote] = useState(false);
+  const [leadStatus, setLeadStatus] = useState("");
+  const [savingLeadStatus, setSavingLeadStatus] = useState(false);
 
   const fetchContactData = useCallback(async () => {
     if (!contact) return;
@@ -99,7 +101,11 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchContactData();
-  }, [fetchContactData]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (contact) {
+      setLeadStatus(contact.lead_status ?? "");
+    }
+  }, [contact, fetchContactData]);
 
   const handleToggleTag = useCallback(async (tagId: string) => {
     if (!contact || savingTags) return;
@@ -131,6 +137,30 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     // React Compiler's inference agrees with the manual dep list —
     // fixes the `preserve-manual-memoization` lint error.
   }, [contact]);
+
+  async function handleLeadStatusChange(nextStatus: string) {
+    if (!contact || !accountId) return;
+    try {
+      setSavingLeadStatus(true);
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("contacts")
+        .update({ lead_status: nextStatus || null, updated_at: new Date().toISOString() })
+        .eq("id", contact.id)
+        .eq("account_id", accountId);
+
+      if (error) {
+        toast.error(error instanceof Error ? error.message : tSidebar("leadStatusSavingFailed"));
+      } else {
+        await fetchContactData();
+        toast.success(tSidebar("leadStatusSaved"));
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : tSidebar("leadStatusSavingFailed"));
+    } finally {
+      setSavingLeadStatus(false);
+    }
+  }
 
   const handleAddNote = useCallback(async () => {
     if (!contact || !newNote.trim()) return;
@@ -225,6 +255,42 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />
+
+          {/* Lead Status — qualification stage for outreach */}
+          <div>
+            <label
+              htmlFor="sidebar-lead-status"
+              className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground"
+            >
+              <User className="h-3 w-3" />
+              {tSidebar("leadStatus")}
+            </label>
+            <select
+              id="sidebar-lead-status"
+              value={leadStatus}
+              onChange={(e) => {
+                const next = e.target.value;
+                setLeadStatus(next);
+                void handleLeadStatusChange(next);
+              }}
+              disabled={savingLeadStatus}
+              className="mt-2 w-full rounded-lg border border-border bg-muted px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-primary/50 disabled:opacity-60"
+              style={{ cursor: savingLeadStatus ? "not-allowed" : "pointer" }}
+            >
+              <option value="">{tSidebar("leadStatusNone")}</option>
+              <option value="new">{tSidebar("leadStatusNew")}</option>
+              <option value="contacted">{tSidebar("leadStatusContacted")}</option>
+              <option value="interested">{tSidebar("leadStatusInterested")}</option>
+              <option value="qualified">{tSidebar("leadStatusQualified")}</option>
+              <option value="not_interested">{tSidebar("leadStatusNotInterested")}</option>
+              <option value="converted">{tSidebar("leadStatusConverted")}</option>
+            </select>
+            {savingLeadStatus && (
+              <p className="mt-1 px-1 text-[10px] text-muted-foreground">
+                {tSidebar("leadStatusSaving")}
+              </p>
+            )}
+          </div>
 
           {/* Tags */}
           <div>

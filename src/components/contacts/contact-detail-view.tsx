@@ -81,6 +81,7 @@ export function ContactDetailView({
   const [editEmail, setEditEmail] = useState('');
   const [editCompany, setEditCompany] = useState('');
   const [savingDetails, setSavingDetails] = useState(false);
+  const [leadStatus, setLeadStatus] = useState('');
 
   // Tags tab
   const [allTags, setAllTags] = useState<Tag[]>([]);
@@ -119,6 +120,7 @@ export function ContactDetailView({
       setEditPhone(data.phone);
       setEditEmail(data.email ?? '');
       setEditCompany(data.company ?? '');
+      setLeadStatus(data.lead_status ?? '');
     }
     setLoading(false);
   }, [contactId, supabase]);
@@ -227,6 +229,7 @@ export function ContactDetailView({
         phone: editPhone.trim(),
         email: editEmail.trim() || null,
         company: editCompany.trim() || null,
+        lead_status: leadStatus || null,
         updated_at: new Date().toISOString(),
       })
       .eq('id', contactId);
@@ -239,6 +242,25 @@ export function ContactDetailView({
       onUpdated();
     }
     setSavingDetails(false);
+  }
+
+  async function handleLeadStatusChange(nextStatus: string) {
+    if (!contactId) return;
+    try {
+      const res = await fetch(`/api/contacts/${contactId}/lead-status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lead_status: nextStatus || null }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || t('toastUpdateFailed'));
+      }
+      await fetchContact();
+      toast.success(t('toastUpdated'));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t('toastUpdateFailed'));
+    }
   }
 
   async function toggleTag(tagId: string) {
@@ -520,6 +542,25 @@ export function ContactDetailView({
                       onChange={(e) => setEditCompany(e.target.value)}
                       className="bg-muted border-border text-foreground h-8 text-sm"
                     />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-muted-foreground text-xs">{t('detailView.leadStatus')}</Label>
+                    <select
+                      value={leadStatus}
+                      onChange={(e) => {
+                        setLeadStatus(e.target.value);
+                        void handleLeadStatusChange(e.target.value);
+                      }}
+                      className="bg-muted border-border text-foreground h-8 text-sm rounded-md border px-2"
+                    >
+                      <option value="">{t('detailView.leadStatusNone')}</option>
+                      <option value="new">{t('detailView.leadStatusNew')}</option>
+                      <option value="contacted">{t('detailView.leadStatusContacted')}</option>
+                      <option value="interested">{t('detailView.leadStatusInterested')}</option>
+                      <option value="qualified">{t('detailView.leadStatusQualified')}</option>
+                      <option value="not_interested">{t('detailView.leadStatusNotInterested')}</option>
+                      <option value="converted">{t('detailView.leadStatusConverted')}</option>
+                    </select>
                   </div>
                   <Button
                     onClick={saveDetails}

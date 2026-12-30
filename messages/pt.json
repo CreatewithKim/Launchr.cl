@@ -20,14 +20,7 @@
     "title": "Modelo de CRM para WhatsApp",
     "primaryNav": "Principal",
     "dashboard": "Painel",
-    "inbox": "Caixa de entrada",
-    "notifications": "Notificações",
     "contacts": "Contatos",
-    "pipelines": "Pipelines",
-    "broadcasts": "Disparos",
-    "automations": "Automações",
-    "flows": "Fluxos",
-    "aiAgents": "Agentes de IA",
     "settings": "Configurações",
     "beta": "Beta",
     "unreadConversations": "{count} {count, plural, =1 {conversa não lida} other {conversas não lidas}}",
@@ -41,16 +34,15 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "campaigns": "Campaigns",
+    "findLeads": "Find Leads",
+    "offers": "Offers",
+    "whatsappInbox": "WhatsApp Inbox"
   },
   "Header": {
     "dashboard": "Painel",
-    "inbox": "Caixa de entrada",
-    "notifications": "Notificações",
     "contacts": "Contatos",
-    "pipelines": "Pipelines",
-    "broadcasts": "Disparos",
-    "automations": "Automações",
     "settings": "Configurações",
     "openMenu": "Abrir menu",
     "openAccountMenu": "Abrir menu da conta",
@@ -58,7 +50,11 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "campaigns": "Campaigns",
+    "findLeads": "Find Leads",
+    "offers": "Offers",
+    "whatsappInbox": "WhatsApp Inbox"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -545,7 +541,18 @@
       "removeTag": "Remover {tag}",
       "tagUpdateFailed": "Não foi possível atualizar as tags do contato.",
       "noDeals": "Sem negócios",
-      "addNotePlaceholder": "Adicionar uma nota..."
+      "addNotePlaceholder": "Adicionar uma nota...",
+      "leadStatus": "Lead Status",
+      "leadStatusNone": "Not set",
+      "leadStatusNew": "New",
+      "leadStatusContacted": "Contacted",
+      "leadStatusInterested": "Interested",
+      "leadStatusQualified": "Qualified",
+      "leadStatusNotInterested": "Not Interested",
+      "leadStatusConverted": "Converted",
+      "leadStatusSaving": "Saving...",
+      "leadStatusSaved": "Updated",
+      "leadStatusSavingFailed": "Failed"
     },
     "aiBanner": {
       "pausedTitle": "O assistente de IA está pausado aqui",
@@ -714,7 +721,15 @@
       "toastCustomFieldsFailed": "Falha ao salvar os campos personalizados",
       "toastTemplateSent": "Modelo \"{name}\" enviado",
       "toastTemplateFailed": "Falha ao enviar o modelo: {reason}",
-      "networkError": "erro de rede"
+      "networkError": "erro de rede",
+      "leadStatus": "Lead Status",
+      "leadStatusNone": "Not set",
+      "leadStatusNew": "New",
+      "leadStatusContacted": "Contacted",
+      "leadStatusInterested": "Interested",
+      "leadStatusQualified": "Qualified",
+      "leadStatusNotInterested": "Not Interested",
+      "leadStatusConverted": "Converted"
     },
     "importModal": {
       "title": "Importar contatos",
@@ -3040,5 +3055,34 @@
       "metaApiStatus": "Erro da API da Meta: {status}",
       "syncFailed": "Falha ao sincronizar os modelos"
     }
+  },
+  "FindLeadsPage": {
+    "title": "Find Leads",
+    "subtitle": "Discover businesses",
+    "nicheLabel": "Business Niche",
+    "nichePlaceholder": "e.g. Restaurants",
+    "locationLabel": "Location",
+    "locationPlaceholder": "e.g. Nairobi",
+    "keywordsLabel": "Keywords",
+    "keywordsPlaceholder": "e.g. organic",
+    "searchButton": "Discover Businesses",
+    "searching": "Searching...",
+    "resultsTitle": "Results",
+    "selectedCount": "{count} selected",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "saveSelected": "Save Selected Leads",
+    "exportCsv": "Export CSV",
+    "exportXlsx": "Export Excel",
+    "exportJson": "Export JSON",
+    "colName": "Business Name",
+    "colCategory": "Category",
+    "colWebsite": "Website",
+    "colPhone": "Phone",
+    "colEmail": "Email",
+    "colLocation": "Location",
+    "noResults": "No leads",
+    "savedSuccess": "Saved {count} leads",
+    "consentNote": "Consent tracked separately"
   }
 }

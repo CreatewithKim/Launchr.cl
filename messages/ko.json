@@ -20,14 +20,7 @@
     "title": "WhatsApp용 CRM 템플릿",
     "primaryNav": "기본 메뉴",
     "dashboard": "대시보드",
-    "inbox": "인박스",
-    "notifications": "알림",
     "contacts": "연락처",
-    "pipelines": "파이프라인",
-    "broadcasts": "브로드캐스트",
-    "automations": "자동화",
-    "flows": "플로우",
-    "aiAgents": "AI 에이전트",
     "settings": "설정",
     "beta": "베타",
     "unreadConversations": "읽지 않은 대화 {count}건",
@@ -41,16 +34,15 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "campaigns": "Campaigns",
+    "findLeads": "Find Leads",
+    "offers": "Offers",
+    "whatsappInbox": "WhatsApp Inbox"
   },
   "Header": {
     "dashboard": "대시보드",
-    "inbox": "인박스",
-    "notifications": "알림",
     "contacts": "연락처",
-    "pipelines": "파이프라인",
-    "broadcasts": "브로드캐스트",
-    "automations": "자동화",
     "settings": "설정",
     "openMenu": "메뉴 열기",
     "openAccountMenu": "계정 메뉴 열기",
@@ -58,7 +50,11 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "campaigns": "Campaigns",
+    "findLeads": "Find Leads",
+    "offers": "Offers",
+    "whatsappInbox": "WhatsApp Inbox"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -545,7 +541,18 @@
       "removeTag": "{tag} 태그 제거",
       "tagUpdateFailed": "연락처 태그를 업데이트하지 못했습니다.",
       "noDeals": "딜 없음",
-      "addNotePlaceholder": "메모 추가..."
+      "addNotePlaceholder": "메모 추가...",
+      "leadStatus": "Lead Status",
+      "leadStatusNone": "Not set",
+      "leadStatusNew": "New",
+      "leadStatusContacted": "Contacted",
+      "leadStatusInterested": "Interested",
+      "leadStatusQualified": "Qualified",
+      "leadStatusNotInterested": "Not Interested",
+      "leadStatusConverted": "Converted",
+      "leadStatusSaving": "Saving...",
+      "leadStatusSaved": "Updated",
+      "leadStatusSavingFailed": "Failed"
     },
     "aiBanner": {
       "pausedTitle": "이 대화에서 AI 어시스턴트가 일시 중지됨",
@@ -714,7 +721,15 @@
       "toastCustomFieldsFailed": "커스텀 필드를 저장하지 못했습니다",
       "toastTemplateSent": "\"{name}\" 템플릿을 보냈습니다",
       "toastTemplateFailed": "템플릿을 보내지 못했습니다: {reason}",
-      "networkError": "네트워크 오류"
+      "networkError": "네트워크 오류",
+      "leadStatus": "Lead Status",
+      "leadStatusNone": "Not set",
+      "leadStatusNew": "New",
+      "leadStatusContacted": "Contacted",
+      "leadStatusInterested": "Interested",
+      "leadStatusQualified": "Qualified",
+      "leadStatusNotInterested": "Not Interested",
+      "leadStatusConverted": "Converted"
     },
     "importModal": {
       "title": "연락처 가져오기",
@@ -3040,5 +3055,34 @@
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
     }
+  },
+  "FindLeadsPage": {
+    "title": "Find Leads",
+    "subtitle": "Discover businesses",
+    "nicheLabel": "Business Niche",
+    "nichePlaceholder": "e.g. Restaurants",
+    "locationLabel": "Location",
+    "locationPlaceholder": "e.g. Nairobi",
+    "keywordsLabel": "Keywords",
+    "keywordsPlaceholder": "e.g. organic",
+    "searchButton": "Discover Businesses",
+    "searching": "Searching...",
+    "resultsTitle": "Results",
+    "selectedCount": "{count} selected",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All",
+    "saveSelected": "Save Selected Leads",
+    "exportCsv": "Export CSV",
+    "exportXlsx": "Export Excel",
+    "exportJson": "Export JSON",
+    "colName": "Business Name",
+    "colCategory": "Category",
+    "colWebsite": "Website",
+    "colPhone": "Phone",
+    "colEmail": "Email",
+    "colLocation": "Location",
+    "noResults": "No leads",
+    "savedSuccess": "Saved {count} leads",
+    "consentNote": "Consent tracked separately"
   }
 }

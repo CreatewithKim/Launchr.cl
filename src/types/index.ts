@@ -122,6 +122,8 @@ export interface Contact {
   avatar_url?: string;
   referral_source?: ContactReferralSource | null;
   referral_received_at?: string | null;
+  /** Lead qualification stage: new, contacted, interested, qualified, not_interested, converted */
+  lead_status?: 'new' | 'contacted' | 'interested' | 'qualified' | 'not_interested' | 'converted' | null;
   created_at: string;
   updated_at: string;
   /** Hydrated by queries that embed `contact_tags(tags(*))` (e.g. the
@@ -690,6 +692,115 @@ export interface AutomationLog {
   error_message?: string | null;
   created_at: string;
   contact?: Contact;
+}
+
+// ============================================================
+// Lead Discovery — Search records
+// ============================================================
+export interface LeadDiscoverySearch {
+  id: string;
+  account_id: string;
+  user_id: string;
+  niche: string;
+  keywords?: string;
+  location: string;
+  filters?: Record<string, unknown>;
+  source: string;
+  results_count?: number;
+  created_at: string;
+}
+
+// ============================================================
+// Lead Sources — Provenance per contact
+// ============================================================
+export interface LeadSource {
+  id: string;
+  contact_id: string;
+  account_id: string;
+  source_name: string;
+  source_url?: string;
+  raw_data?: Record<string, unknown>;
+  created_at: string;
+}
+
+// ============================================================
+// Consent Records — WhatsApp marketing consent tracking
+// ============================================================
+export interface ConsentRecord {
+  id: string;
+  contact_id: string;
+  account_id: string;
+  channel: string;
+  status: 'pending' | 'opted_in' | 'opted_out' | 'revoked';
+  source: string;
+  granted_at?: string;
+  revoked_at?: string;
+  notes?: string;
+  created_at: string;
+  updated_at?: string;
+}
+
+// ============================================================
+// Offers — Promotional offers for campaigns
+// ============================================================
+export interface Offer {
+  id: string;
+  account_id: string;
+  name: string;
+  description?: string;
+  offer_type: 'discount' | 'promo' | 'deal' | 'free_trial';
+  promotional_message: string;
+  terms_and_conditions?: string;
+  start_date?: string;
+  expiry_date?: string;
+  is_active: boolean;
+  is_archived: boolean;
+  created_at: string;
+  updated_at?: string;
+}
+
+// ============================================================
+// Outreach Campaigns — Launchr campaign configuration
+// ============================================================
+export interface OutreachCampaign {
+  id: string;
+  account_id: string;
+  broadcast_id?: string;
+  offer_id?: string;
+  name: string;
+  description?: string;
+  objective?: string;
+  status: 'draft' | 'ready' | 'active' | 'paused' | 'completed' | 'archived';
+  created_at: string;
+  updated_at?: string;
+  offer?: Offer;
+  broadcast?: {
+    id: string;
+    name: string;
+    status: string;
+    total_recipients?: number;
+    sent_count?: number;
+    delivered_count?: number;
+    read_count?: number;
+    failed_count?: number;
+  };
+}
+
+// ============================================================
+// Campaign Contacts — Recipient-level campaign status
+// ============================================================
+export interface CampaignContact {
+  id: string;
+  campaign_id: string;
+  contact_id: string;
+  account_id: string;
+  status: 'pending' | 'sent' | 'delivered' | 'read' | 'failed' | 'replied';
+  sent_at?: string;
+  delivered_at?: string;
+  read_at?: string;
+  replied_at?: string;
+  error_message?: string;
+  created_at: string;
 }
 
 // ============================================================
